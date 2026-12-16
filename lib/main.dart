@@ -26,35 +26,35 @@ class WidgetsShowcaseApp extends StatelessWidget {
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  static const List> _modules = [
-    {
-      'title': 'Widgets de Estructura',
-      'description': 'Scaffold, AppBar y SafeArea para organizar la pantalla.',
-      'category': 'Estructura',
-      'icon': Icons.dashboard_customize,
-      'color': Colors.indigo,
-    },
-    {
-      'title': 'Widgets de Layout',
-      'description': 'Column, Row, Expanded y Padding para alinear elementos.',
-      'category': 'Diseño',
-      'icon': Icons.view_quilt,
-      'color': Colors.teal,
-    },
-    {
-      'title': 'Listas Dinámicas',
-      'description': 'ListView.builder para renderizar componentes bajo demanda.',
-      'category': 'Rendimiento',
-      'icon': Icons.list_alt,
-      'color': Colors.deepOrange,
-    },
-    {
-      'title': 'Componetización UI',
-      'description': 'Widgets parametrizados y reutilizables en archivos propios.',
-      'category': 'Arquitectura',
-      'icon': Icons.widgets,
-      'color': Colors.purple,
-    },
+  static const _modules = [
+    _ModuleInfo(
+      title: 'Widgets de Estructura',
+      description: 'Scaffold, AppBar y SafeArea para organizar la pantalla.',
+      category: 'Estructura',
+      icon: Icons.dashboard_customize,
+      color: Colors.indigo,
+    ),
+    _ModuleInfo(
+      title: 'Widgets de Layout',
+      description: 'Column, Row, Expanded y Padding para alinear elementos.',
+      category: 'Diseño',
+      icon: Icons.view_quilt,
+      color: Colors.teal,
+    ),
+    _ModuleInfo(
+      title: 'Listas Dinámicas',
+      description: 'ListView.builder para renderizar componentes bajo demanda.',
+      category: 'Rendimiento',
+      icon: Icons.list_alt,
+      color: Colors.deepOrange,
+    ),
+    _ModuleInfo(
+      title: 'Componetización UI',
+      description: 'Widgets parametrizados y reutilizables en archivos propios.',
+      category: 'Arquitectura',
+      icon: Icons.widgets,
+      color: Colors.purple,
+    ),
   ];
 
   @override
@@ -90,15 +90,15 @@ class HomeScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final item = _modules[index];
                     return FeatureItemCard(
-                      title: item['title'] as String,
-                      description: item['description'] as String,
-                      category: item['category'] as String,
-                      icon: item['icon'] as IconData,
-                      accentColor: item['color'] as Color,
+                      title: item.title,
+                      description: item.description,
+                      category: item.category,
+                      icon: item.icon,
+                      accentColor: item.color,
                       onActionPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text('Seleccionaste: ${item['title']}'),
+                            content: Text('Seleccionaste: ${item.title}'),
                             duration: const Duration(seconds: 2),
                           ),
                         );
@@ -113,4 +113,20 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class _ModuleInfo {
+  final String title;
+  final String description;
+  final String category;
+  final IconData icon;
+  final Color color;
+
+  const _ModuleInfo({
+    required this.title,
+    required this.description,
+    required this.category,
+    required this.icon,
+    required this.color,
+  });
 }
