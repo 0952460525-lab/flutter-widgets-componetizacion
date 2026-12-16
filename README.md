@@ -1,17 +1,17 @@
-# widgets_componetizacion_app
+# Widgets y Componetización en Flutter
 
-A new Flutter project.
+Proyecto práctico desarrollado en Flutter para demostrar el uso de los widgets fundamentales de interfaz y la estrategia de componetización para reutilizar código.
 
-## Getting Started
+## Widgets Principales Utilizados
 
-This project is a starting point for a Flutter application.
+- **Estructura base:** `MaterialApp`, `Scaffold`, `AppBar` y `SafeArea`.
+- **Disposición y espaciado (Layout):** `Column`, `Row`, `Expanded`, `Padding` y `SizedBox`.
+- **Listas eficientes:** `ListView.builder` para construir tarjetas dinámicamente.
+- **Elementos visuales e interacción:** `Card`, `Container` (`BoxDecoration`), `CircleAvatar`, `Icon`, `IconButton` y `SnackBar`.
 
-A few resources to get you started if this is your first Flutter project:
+## Estrategia de Componetización (`lib/widgets/`)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Para evitar código repetitivo dentro de `main.dart`, la interfaz se dividió en componentes independientes y parametrizados:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+1. **`HeaderProfileCard` (`lib/widgets/header_profile_card.dart`):** Encapsula el encabezado destacado recibiendo `title`, `subtitle` e `icon` por constructor.
+2. **`FeatureItemCard` (`lib/widgets/feature_item_card.dart`):** Tarjeta reutilizable que recibe datos dinámicos y un callback (`onActionPressed`), permitiendo renderizar múltiples elementos dentro de `ListView.builder` sin duplicar código.
